@@ -1,11 +1,10 @@
 [![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=cyclone-github&repo=md6&theme=gruvbox)](https://github.com/cyclone-github/md6/)
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/cyclone-github/md6)](https://goreportcard.com/report/github.com/cyclone-github/md6)
 [![GitHub issues](https://img.shields.io/github/issues/cyclone-github/md6.svg)](https://github.com/cyclone-github/md6/issues)
 [![License](https://img.shields.io/github/license/cyclone-github/md6.svg)](LICENSE)
-[![GitHub release](https://img.shields.io/github/release/cyclone-github/md6.svg)](https://github.com/cyclone-github/md6/releases) [![Go Reference](https://pkg.go.dev/badge/github.com/cyclone-github/md6.svg)](https://pkg.go.dev/github.com/cyclone-github/md6)
-
----
+[![GitHub release](https://img.shields.io/github/release/cyclone-github/md6.svg)](https://github.com/cyclone-github/md6/releases)
+[![Go Reference](https://pkg.go.dev/badge/github.com/cyclone-github/md6.svg)](https://pkg.go.dev/github.com/cyclone-github/md6)
+[![CI](https://github.com/cyclone-github/md6/actions/workflows/deps-ci.yml/badge.svg?branch=main)](https://github.com/cyclone-github/md6/actions/workflows/deps-ci.yml)
 
 # MD6
 
@@ -13,10 +12,16 @@ MD6 is a pure Go implementation of the MD6 cryptographic hash function, designed
 
 ## Installation & Import
 
-To install, run:
+### Install the latest stable release:
 
 ```bash
-go get github.com/cyclone-github/md6
+go get github.com/cyclone-github/md6@latest
+```
+
+### Install the latest development version:
+
+```bash
+go get github.com/cyclone-github/md6@main
 ```
 
 Then import the package in your project:
@@ -87,7 +92,7 @@ func main() {
 
 ### Mid-Stream Sum
 
-`Sum(nil)` does **not** modify internal state — you can call it mid-stream, continue writing, and call it again:
+`Sum(nil)` does **not** modify internal state. You can call it mid-stream, continue writing, and call it again:
 
 ```go
 h := md6.New256()
@@ -204,13 +209,13 @@ All constructors return `hash.Hash`.
 
 #### Constants
 
-- **Size** = 32 — MD6-256 default output size in bytes
-- **Size128** = 16 — MD6-128 output size in bytes
-- **Size224** = 28 — MD6-224 output size in bytes
-- **Size256** = 32 — MD6-256 output size in bytes
-- **Size384** = 48 — MD6-384 output size in bytes
-- **Size512** = 64 — MD6-512 output size in bytes
-- **BlockSize** = 512 — compression block size in bytes
+- **Size** = 32 (MD6-256 default output size in bytes)
+- **Size128** = 16 (MD6-128 output size in bytes)
+- **Size224** = 28 (MD6-224 output size in bytes)
+- **Size256** = 32 (MD6-256 output size in bytes)
+- **Size384** = 48 (MD6-384 output size in bytes)
+- **Size512** = 64 (MD6-512 output size in bytes)
+- **BlockSize** = 512 (compression block size in bytes)
 
 ## Comparison to Go's stdlib "crypto/sha256"
 
@@ -272,12 +277,26 @@ Run benchmarks with:
 go test -bench=. -benchmem ./...
 ```
 
+## Changelog
+
+- See [Releases](https://github.com/cyclone-github/md6/releases) for version history.
+
+## Related Projects
+
+- [hashgen](https://github.com/cyclone-github/hashgen) - Cyclone's hash generator.
+- [base58](https://github.com/cyclone-github/base58) - Optimized Base58 encoder and decoder written in Go.
+
 ## References
 
-- [MD6 Project Page](https://web.archive.org/web/20120321103024/http://groups.csail.mit.edu/cis/md6/) — original specification, C reference code, and paper
-- [MD6: A New Cryptographic Hash Function](https://web.archive.org/web/20170812072847/https://groups.csail.mit.edu/cis/md6/submitted-2008-10-27/Supporting_Documentation/md6_report.pdf) — full NIST submission document by Ronald L. Rivest et al.
-- [NIST SHA-3 Competition](https://csrc.nist.gov/projects/hash-functions/sha-3-project) — the competition MD6 was submitted to
+- [MD6 Project Page](https://web.archive.org/web/20120321103024/http://groups.csail.mit.edu/cis/md6/) - Original specification, C reference code, and paper.
+- [MD6: A New Cryptographic Hash Function](https://web.archive.org/web/20170812072847/https://groups.csail.mit.edu/cis/md6/submitted-2008-10-27/Supporting_Documentation/md6_report.pdf) - Full NIST submission document by Ronald L. Rivest et al.
+- [NIST SHA-3 Competition](https://csrc.nist.gov/projects/hash-functions/sha-3-project) - The competition MD6 was submitted to.
 
 ## License
 
-The original MD6 C reference implementation is released under the MIT License by Ronald L. Rivest. This Go port is released under the same license. See the [LICENSE](LICENSE) file for details.
+The original MD6 C reference implementation is released under the MIT License by Ronald L. Rivest. This Go port is released under the same license.
+
+- Do not plagiarize, remove copyright notices, claim my work as your own, or redistribute any content in violation of the MIT License.
+- See [LICENSE](LICENSE) for licensing information.
+
+If you find this package useful, please consider giving this repository a star.
